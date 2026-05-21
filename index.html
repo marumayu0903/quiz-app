@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>一般常識クイズ</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+
+    <!-- ホーム画面 -->
+    <section id="start-screen" class="screen" aria-label="ホーム">
+      <article class="card">
+        <header class="home-header">
+          <h1>一般常識クイズ</h1>
+          <p class="subtitle">知識をためして腕試し！</p>
+        </header>
+
+        <ul class="quiz-meta" aria-label="クイズ情報">
+          <li class="meta-item"><span class="meta-icon" aria-hidden="true">📝</span>全5問</li>
+          <li class="meta-item"><span class="meta-icon" aria-hidden="true">🔢</span>4択形式</li>
+          <li class="meta-item"><span class="meta-icon" aria-hidden="true">💡</span>解説あり</li>
+        </ul>
+
+        <section class="section" aria-labelledby="genre-label">
+          <p id="genre-label" class="section-label">出題ジャンル</p>
+          <ul class="tag-list" aria-labelledby="genre-label">
+            <li class="tag">地理</li>
+            <li class="tag">科学</li>
+            <li class="tag">世界</li>
+            <li class="tag">芸術</li>
+            <li class="tag">物理</li>
+          </ul>
+        </section>
+
+        <section class="section" aria-labelledby="preview-label">
+          <p id="preview-label" class="section-label">出題内容プレビュー（全5問）</p>
+          <ol class="question-preview" aria-labelledby="preview-label">
+            <li>日本の山（地理）</li>
+            <li>水の化学式（科学）</li>
+            <li>世界最大の国（世界）</li>
+            <li>モナ・リザの作者（芸術）</li>
+            <li>光の速さ（物理）</li>
+          </ol>
+        </section>
+
+        <button id="start-btn" class="btn btn-full" type="button">スタート</button>
+      </article>
+    </section>
+
+    <!-- クイズ画面 -->
+    <section id="quiz-screen" class="screen hidden" aria-label="クイズ">
+      <nav class="progress-area" aria-label="進捗">
+        <div class="progress-header">
+          <output id="question-number" aria-live="polite">問題 1 / 5</output>
+          <button id="home-btn" class="btn-link" type="button">ホームへ</button>
+        </div>
+        <div
+          class="progress-bar"
+          role="progressbar"
+          aria-valuemin="0"
+          aria-valuemax="5"
+          aria-valuenow="0"
+          aria-label="進捗"
+        >
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+      </nav>
+
+      <article class="card">
+        <p id="question-text" class="question-text"></p>
+        <ul id="choices" class="choices" aria-label="選択肢"></ul>
+        <p id="feedback" class="feedback hidden" aria-live="polite"></p>
+        <button id="next-btn" class="btn btn-full hidden" type="button">次の問題へ →</button>
+      </article>
+    </section>
+
+    <!-- 結果画面 -->
+    <section id="result-screen" class="screen hidden" aria-label="結果">
+      <article class="card">
+        <header class="result-header">
+          <h2>クイズ終了！</h2>
+          <output id="score-text" class="score-text" aria-live="polite"></output>
+          <p id="result-message" class="result-message"></p>
+        </header>
+
+        <section class="section" aria-labelledby="review-label">
+          <p id="review-label" class="section-label">問題ごとの結果</p>
+          <ol id="result-review" class="result-review" aria-labelledby="review-label"></ol>
+        </section>
+
+        <footer class="result-actions">
+          <button id="retry-btn" class="btn btn-full" type="button">もう一度挑戦する</button>
+          <button id="go-home-btn" class="btn btn-outline btn-full" type="button">ホームへ戻る</button>
+        </footer>
+      </article>
+    </section>
+
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
